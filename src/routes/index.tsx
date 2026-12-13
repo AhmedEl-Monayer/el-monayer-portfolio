@@ -32,15 +32,15 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ahmed El-Monayer — Portfolio" },
+      { title: "Ahmed El-Monayer — Engineering Student & Researcher" },
       {
         name: "description",
-        content: "Engineering student, scientific researcher, and innovator at Menoufia University.",
+        content: "Ahmed El-Monayer — engineering student at Menoufia University, NASA Space Apps 2026 Galactic Problem Solver (Team SYNEXIS) and two-time ISEF researcher. Projects, certificates and contact.",
       },
-      { property: "og:title", content: "Ahmed El-Monayer — Portfolio" },
+      { property: "og:title", content: "Ahmed El-Monayer — Engineering Student & Researcher" },
       {
         property: "og:description",
-        content: "Engineering, scientific research, space technology, and selected projects by Ahmed El-Monayer.",
+        content: "Ahmed El-Monayer — engineering student at Menoufia University, NASA Space Apps 2026 Galactic Problem Solver (Team SYNEXIS) and two-time ISEF researcher. Projects, certificates and contact.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -75,17 +75,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ahmed El-Monayer — Portfolio" },
-      { name: "description", content: "Engineering student, scientific researcher, and innovator at Menoufia University." },
+      { title: "Ahmed El-Monayer — Engineering Student & Researcher" },
+      { name: "description", content: "Ahmed El-Monayer — engineering student at Menoufia University, NASA Space Apps 2026 Galactic Problem Solver (Team SYNEXIS) and two-time ISEF researcher. Projects, certificates and contact." },
       { name: "author", content: "Ahmed El-Monayer" },
-      { property: "og:title", content: "Ahmed El-Monayer — Portfolio" },
-      { property: "og:description", content: "Engineering, scientific research, space technology, and selected projects by Ahmed El-Monayer." },
+      { property: "og:title", content: "Ahmed El-Monayer — Engineering Student & Researcher" },
+      { property: "og:description", content: "Ahmed El-Monayer — engineering student at Menoufia University, NASA Space Apps 2026 Galactic Problem Solver (Team SYNEXIS) and two-time ISEF researcher. Projects, certificates and contact." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -101,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
   }),
   shellComponent: RootShell,
