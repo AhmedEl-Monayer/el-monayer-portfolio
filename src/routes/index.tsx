@@ -10,18 +10,18 @@ import {
   Github,
   GraduationCap,
   Mail,
-  MapPin,
   Menu,
   Moon,
   Phone,
   Sun,
   X,
 } from "lucide-react";
-import portrait from "../assets/portfolio-portrait.asset.json";
+import portraitCutout from "../assets/ahmed-portrait-cutout.asset.json";
 import {
   certificateFilters,
   portfolioCertificates,
   portfolioCopy,
+  portfolioHighlights,
   portfolioProjects,
   projectFilters,
   type CertificateCategory,
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [language, setLanguage] = useState<PortfolioLanguage>("en");
-  const [lightMode, setLightMode] = useState(false);
+  const [lightMode, setLightMode] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectCategory | "all">("all");
   const [certificateFilter, setCertificateFilter] = useState<CertificateCategory | "all">("all");
@@ -78,7 +78,7 @@ function Index() {
   useEffect(() => {
     try {
       const savedLanguage = window.localStorage.getItem("portfolio_lang");
-      const savedTheme = window.localStorage.getItem("portfolio_theme");
+      const savedTheme = window.localStorage.getItem("portfolio_theme_editorial");
       if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
       if (savedTheme === "light" || savedTheme === "dark") setLightMode(savedTheme === "light");
     } catch {
@@ -93,7 +93,7 @@ function Index() {
     if (!preferencesReady) return;
     try {
       window.localStorage.setItem("portfolio_lang", language);
-      window.localStorage.setItem("portfolio_theme", lightMode ? "light" : "dark");
+      window.localStorage.setItem("portfolio_theme_editorial", lightMode ? "light" : "dark");
     } catch {
       // The selected preference still applies for this visit.
     }
@@ -137,7 +137,7 @@ function Index() {
   };
 
   return (
-    <div className={`portfolio-page${lightMode ? " light-mode" : ""}`}>
+    <div className={`portfolio-page${lightMode ? "" : " dark-mode"}`}>
       <header className="portfolio-header">
         <div className="portfolio-shell flex min-h-16 items-center justify-between gap-4 py-2">
           <a className="focus-ring flex min-w-0 items-center gap-3" href="#top" aria-label={copy.brand}>
@@ -147,7 +147,7 @@ function Index() {
             <span className="truncate text-sm font-semibold tracking-wide">{copy.brand}</span>
           </a>
 
-          <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-4 md:flex xl:gap-5" aria-label="Main navigation">
             {copy.nav.map((item) => (
               <a className="focus-ring text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-accent" href={item.href} key={item.href}>
                 {item.label}
@@ -176,7 +176,7 @@ function Index() {
               {lightMode ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             </button>
             <button
-              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground lg:hidden"
+              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground md:hidden"
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={copy.menuButton}
@@ -187,7 +187,7 @@ function Index() {
           </div>
         </div>
         {menuOpen && (
-          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 lg:hidden" aria-label="Mobile navigation">
+          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 md:hidden" aria-label="Mobile navigation">
             {copy.nav.map((item) => (
               <a
                 className="focus-ring px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent"
@@ -203,101 +203,102 @@ function Index() {
       </header>
 
       <main className="portfolio-shell pb-14 pt-7 sm:pt-10">
-        <section className="poster-stage editorial-panel" id="top" aria-labelledby="poster-title">
-          <div className="relative z-10 grid min-h-[350px] items-center gap-6 p-6 sm:min-h-[420px] sm:grid-cols-[1fr_auto] sm:p-10 lg:p-14">
-            <div className="flex items-center gap-5 sm:gap-8">
-              <div className="portrait-disc shrink-0">
-                <img
-                  src={portrait.url}
-                  alt="Ahmed El-Monayer"
-                  width={500}
-                  height={500}
-                  fetchPriority="high"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="section-kicker mb-3">{copy.heroLabel}</p>
-                <h1 className="poster-title" id="poster-title">{copy.portfolioLabel}</h1>
-                <p className="mt-4 max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {copy.heroRole}
-                </p>
+        <section className="hero-sheet" id="top" aria-labelledby="poster-title">
+          <div className="hero-grid">
+            <div className="portrait-stage">
+              <span className="portrait-stamp">{copy.heroEdition}</span>
+              <img src={portraitCutout.url} alt="Ahmed El-Monayer, engineering student and scientific researcher" width={1024} height={1024} fetchPriority="high" />
+              <span className="portrait-credit">{copy.portraitCaption}</span>
+            </div>
+
+            <div className="hero-intro">
+              <p className="section-kicker mb-3">{copy.heroLabel}</p>
+              <p className="hero-hello">{copy.heroHello}</p>
+              <h1 className="hero-name" id="poster-title">{copy.heroHeadline}</h1>
+              <p className="hero-role">{copy.heroRole}</p>
+              <p className="mt-4 max-w-prose text-sm leading-7 text-muted-foreground">{copy.heroSummary}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a className="focus-ring inline-flex items-center gap-2 bg-primary px-4 py-3 text-xs font-bold text-primary-foreground transition hover:bg-accent" href="#projects">
+                  {copy.heroCta} <ArrowRight size={14} aria-hidden="true" />
+                </a>
+                <a className="focus-ring inline-flex items-center gap-2 text-xs font-semibold text-foreground transition hover:text-accent" href="#about">
+                  {copy.heroSecondary} <ArrowDown size={13} aria-hidden="true" />
+                </a>
               </div>
             </div>
 
-            <div className="flex items-end justify-between gap-4 border-t border-border pt-5 sm:block sm:border-0 sm:pt-0 sm:text-end">
-              <div className="font-display text-5xl font-semibold leading-none text-foreground sm:text-7xl">{copy.heroYear}</div>
-              <a className="focus-ring inline-flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.17em] text-accent sm:mt-8" href="#about">
-                {copy.heroSecondary}
-                <ArrowDown size={14} aria-hidden="true" />
-              </a>
+            <aside className="hero-facts" aria-label={copy.heroLabel}>
+              <div className="fact-block">
+                <h2>{copy.heroExperience}</h2>
+                <p className="fact-emphasis">NASA Space Apps 2026</p>
+                <p>Galactic Problem Solver · Team SYNEXIS</p>
+                <p className="fact-emphasis mt-2">{copy.experience[1]?.role}</p>
+                <p>{copy.experience[1]?.organization}</p>
+              </div>
+              <div className="fact-block">
+                <h2>{copy.heroStudies}</h2>
+                <p className="fact-emphasis">{copy.educationYear} · {copy.educationSchool}</p>
+                <p>{copy.educationTrack}</p>
+              </div>
+              <div className="fact-block">
+                <h2>{copy.heroFocus}</h2>
+                <ul className="fact-list">
+                  {copy.heroFocusItems.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+              <div className="fact-block">
+                <h2>{copy.heroTools}</h2>
+                <div className="tool-chips">
+                  {copy.heroToolsItems.map((item) => <span key={item}>{item}</span>)}
+                </div>
+              </div>
+            </aside>
+
+            <div className="hero-collage" aria-label={copy.collageTitle}>
+              <div className="collage-heading">
+                <span className="section-kicker">{copy.collageTitle}</span>
+                <span className="collage-year">{copy.heroYear}</span>
+              </div>
+              <div className="collage-prints">
+                {portfolioHighlights.map((item, index) => (
+                  <a className="collage-print" href="#projects" key={item.image}>
+                    <span className="collage-photo"><img src={item.image} alt="" width={800} height={500} loading="lazy" /></span>
+                    <span className="collage-caption"><span>0{index + 1}</span>{item.title[language]}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4 sm:px-10 lg:px-14">
-            <p className="text-[0.63rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{copy.heroName}</p>
-            <a className="focus-ring inline-flex items-center gap-2 text-xs font-semibold text-foreground transition hover:text-accent" href="#projects">
-              {copy.heroCta}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
+          <span className="hero-watermark" aria-hidden="true">AE</span>
         </section>
 
-        <section className="mt-6 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]" id="about" aria-labelledby="about-title">
-          <div className="editorial-panel relative min-h-[430px] overflow-hidden">
-            <div className="profile-photo absolute inset-0">
-              <img
-                className="size-full object-cover object-[center_30%]"
-                src={portrait.url}
-                alt="Ahmed El-Monayer outdoors in Menoufia"
-                width={500}
-                height={500}
-                loading="lazy"
-              />
-            </div>
-            <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-7">
-              <div>
-                <p className="section-kicker mb-2">{copy.aboutIndex}</p>
-                <p className="font-display text-3xl font-bold uppercase leading-none text-foreground">Ahmed<br />El-Monayer</p>
-              </div>
-              <div className="flex items-center gap-1.5 border border-border bg-background/80 px-2.5 py-2 text-[0.6rem] font-semibold uppercase tracking-wider backdrop-blur-sm">
-                <MapPin size={12} className="text-accent" aria-hidden="true" />
-                {copy.portraitCaption}
-              </div>
-            </div>
-          </div>
-
-          <div className="editorial-panel flex flex-col p-5 sm:p-8 lg:p-9">
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <div>
-                <p className="section-kicker mb-2">{copy.aboutIndex}</p>
-                <h2 className="section-heading" id="about-title">{copy.aboutTitle}</h2>
-              </div>
-              <span className="font-display text-4xl font-bold text-accent/70">01</span>
-            </div>
-            <h3 className="mb-3 text-lg font-semibold">{copy.heroName}</h3>
-            <p className="text-sm leading-7 text-muted-foreground">{copy.aboutText1}</p>
+        <section className="about-sheet paper-sheet" id="about" aria-labelledby="about-title">
+          <div className="about-copy">
+            <p className="section-kicker mb-2">{copy.aboutIndex}</p>
+            <h2 className="section-heading" id="about-title">{copy.aboutTitle}</h2>
+            <h3 className="mt-5 text-lg font-semibold">{copy.heroName}</h3>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">{copy.aboutText1}</p>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{copy.aboutText2}</p>
-
-            <div className="thin-rule my-6" />
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {copy.stats.map((stat) => (
-                <div className="border-s border-border ps-3" key={stat.label}>
-                  <p className="font-display text-lg font-bold leading-tight text-foreground">{stat.value}</p>
-                  <p className="mt-1 text-[0.62rem] leading-4 text-muted-foreground">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 border-t border-border pt-5" id="education">
-              <div className="mb-2 flex items-center gap-2 text-accent">
+          </div>
+          <div className="about-aside">
+            <div className="education-note" id="education">
+              <div className="mb-2 flex items-center gap-2 text-primary">
                 <GraduationCap size={16} aria-hidden="true" />
                 <span className="section-kicker">{copy.educationTitle}</span>
               </div>
               <p className="text-sm font-semibold">{copy.educationSchool}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{copy.educationTrack}</p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.68rem] text-muted-foreground">
-                <span>{copy.educationLocation}</span>
-                <span>{copy.educationYear}</span>
+                <span>{copy.educationLocation}</span><span>{copy.educationYear}</span>
               </div>
+            </div>
+            <div className="stat-grid">
+              {copy.stats.map((stat) => (
+                <div className="stat-note" key={stat.label}>
+                  <p className="font-display text-lg font-bold leading-tight">{stat.value}</p>
+                  <p className="mt-1 text-[0.62rem] leading-4 text-muted-foreground">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

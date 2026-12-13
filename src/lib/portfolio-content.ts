@@ -52,7 +52,10 @@ export const portfolioCopy = {
     themeButton: "Switch color theme",
     menuButton: "Toggle navigation",
     portfolioLabel: "Portfolio",
-    heroLabel: "Engineering · Research · Space technology",
+    heroLabel: "Engineering · research · space technology",
+    heroHello: "Hello, I’m",
+    heroHeadline: "Ahmed El-Monayer",
+    heroEdition: "PERSONAL PORTFOLIO · 2026",
     heroYear: "2026",
     heroName: "Ahmed Mohamed Salah El-Monayer",
     heroRole: "Engineering student, scientific researcher & innovator",
@@ -60,7 +63,14 @@ export const portfolioCopy = {
       "First-year engineering student passionate about space technology, cybersecurity, and scientific research. Galactic Problem Solver at NASA Space Apps 2026 (Team SYNEXIS), two-time ISEF researcher, and Ambassador at the Exploratory Center for Science and Technology.",
     heroCta: "Explore selected work",
     heroSecondary: "Meet Ahmed",
-    heroScroll: "Scroll to explore",
+    heroExperience: "Experience",
+    heroStudies: "Studies",
+    heroFocus: "Focus",
+    heroTools: "Tools & skills",
+    heroFocusItems: ["Space technology", "Scientific research", "Cybersecurity"],
+    heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "Scientific writing"],
+    collageTitle: "A few things I’ve worked on",
+    collageItems: ["SYNEXIS lunar mission", "NASA Space Apps recognition", "ZAKER student workspace", "Engineering simulation"],
     aboutIndex: "01 / Profile",
     aboutTitle: "About me",
     aboutText1:
@@ -186,14 +196,24 @@ export const portfolioCopy = {
     menuButton: "فتح قائمة التنقل",
     portfolioLabel: "معرض الأعمال",
     heroLabel: "هندسة · بحث علمي · تكنولوجيا الفضاء",
-    heroYear: "2026",
+    heroHello: "أهلاً، أنا",
+    heroHeadline: "أحمد المنير",
+    heroEdition: "معرض أعمال شخصي · ٢٠٢٦",
+    heroYear: "٢٠٢٦",
     heroName: "أحمد محمد صالح أحمد المنير",
     heroRole: "طالب هندسة وباحث علمي ومبتكر",
     heroSummary:
       "طالب بالفرقة الإعدادية بكلية الهندسة شغوف بتكنولوجيا الفضاء والأمن السيبراني والبحث العلمي. مشارك في تحدي NASA Space Apps 2026 ضمن فريق SYNEXIS، وباحث في مسابقة ISEF لدورتين، وسفير بالمركز الاستكشافي للعلوم والتكنولوجيا.",
     heroCta: "استكشف المشاريع",
     heroSecondary: "تعرّف على أحمد",
-    heroScroll: "تابع لاستكشاف الأعمال",
+    heroExperience: "الخبرة",
+    heroStudies: "الدراسة",
+    heroFocus: "مجالات الاهتمام",
+    heroTools: "المهارات والأدوات",
+    heroFocusItems: ["تكنولوجيا الفضاء", "البحث العلمي", "الأمن السيبراني"],
+    heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "الكتابة العلمية"],
+    collageTitle: "مختارات من أعمالي",
+    collageItems: ["مهمة SYNEXIS القمرية", "تكريم NASA Space Apps", "منصة ذاكر الطلابية", "محاكاة هندسية"],
     aboutIndex: "01 / الملف الشخصي",
     aboutTitle: "نبذة عني",
     aboutText1:
@@ -473,6 +493,13 @@ export const portfolioCertificates: PortfolioCertificate[] = [
     title: { en: "Ambassador & Technical Trainer Appreciation", ar: "شهادة شكر وتقدير — سفير ومدرب تقني" },
     issuer: { en: "Exploratory Center for Science and Technology", ar: "المركز الاستكشافي للعلوم والتكنولوجيا" },
   },
+];
+
+export const portfolioHighlights = [
+  { image: projectSynexis.url, title: { en: "SYNEXIS lunar mission", ar: "مهمة SYNEXIS القمرية" } },
+  { image: certificateNasaTeam.url, title: { en: "NASA Space Apps recognition", ar: "تكريم NASA Space Apps" } },
+  { image: projectZaker.url, title: { en: "ZAKER student workspace", ar: "منصة ذاكر الطلابية" } },
+  { image: projectPendulum.url, title: { en: "Engineering simulation", ar: "محاكاة هندسية" } },
 ];
 
 export const projectFilters: Array<ProjectCategory | "all"> = ["all", "space", "research", "github"];
