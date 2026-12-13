@@ -156,8 +156,25 @@ function Index() {
     return () => observer.disconnect();
   }, [language]);
 
+  const [introDone, setIntroDone] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroDone(true), 2600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className={`portfolio-page${lightMode ? "" : " dark-mode"}`}>
+      {!introDone && (
+        <div className="intro-screen" onClick={() => setIntroDone(true)} role="presentation">
+          <div className="intro-inner">
+            <span className="intro-mark">AE</span>
+            <span className="intro-name"><span>{copy.heroHeadline}</span></span>
+            <span className="intro-role">{copy.heroLabel}</span>
+            <span className="intro-bar" />
+          </div>
+        </div>
+      )}
+    <div className="contents">
       <header className="portfolio-header">
         <div className="portfolio-shell flex min-h-16 items-center justify-between gap-4 py-2">
           <a className="focus-ring flex min-w-0 items-center gap-3" href="#top" aria-label={copy.brand}>
@@ -539,6 +556,7 @@ function Index() {
       )}
 
       <span className="sr-only" aria-live="polite">{copied ? copy.copied : ""}</span>
+    </div>
     </div>
   );
 }
