@@ -136,6 +136,26 @@ function Index() {
     }
   };
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll("main > section, .collage-print, main article");
+    targets.forEach((el) => el.classList.add("reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+      }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [language]);
+
   return (
     <div className={`portfolio-page${lightMode ? "" : " dark-mode"}`}>
       <header className="portfolio-header">
@@ -186,21 +206,28 @@ function Index() {
             </button>
           </div>
         </div>
-        {menuOpen && (
-          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 lg:hidden" aria-label="Mobile navigation">
-            {copy.nav.map((item) => (
-              <a
-                className="focus-ring px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent"
-                href={item.href}
-                key={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        )}
       </header>
+        <div className={`drawer-backdrop lg:hidden${menuOpen ? " is-open" : ""}`} onClick={() => setMenuOpen(false)} aria-hidden="true" />
+        <nav className={`side-drawer lg:hidden${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>
+          <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
+            <span className="text-sm font-semibold">{copy.brand}</span>
+            <button className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground hover:text-accent" type="button" onClick={() => setMenuOpen(false)} aria-label={copy.menuButton} tabIndex={menuOpen ? 0 : -1}>
+              <X size={17} aria-hidden="true" />
+            </button>
+          </div>
+          {copy.nav.map((item, index) => (
+            <a
+              className="drawer-link focus-ring"
+              style={{ transitionDelay: menuOpen ? `${80 + index * 45}ms` : "0ms" }}
+              href={item.href}
+              key={item.href}
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
       <main className="portfolio-shell pb-14 pt-7 sm:pt-10">
         <section className="hero-sheet" id="top" aria-labelledby="poster-title">
