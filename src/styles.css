@@ -47,8 +47,6 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -458,7 +456,11 @@ body {
   }
 
   .poster-title {
-    font-size: clamp(4rem, 18vw, 7rem);
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  .portrait-disc {
+    width: clamp(72px, 18vw, 100px);
   }
 }
 
