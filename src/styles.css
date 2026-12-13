@@ -244,7 +244,7 @@ body {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 82% 50%, color-mix(in oklab, var(--accent) 17%, transparent), transparent 22rem),
-    linear-gradient(115deg, color-mix(in oklab, var(--background) 96%, black), color-mix(in oklab, var(--card) 84%, var(--background)) 58%, color-mix(in oklab, var(--accent) 8%, var(--background)));
+    linear-gradient(115deg, color-mix(in oklab, var(--background) 96%, oklch(0 0 0)), color-mix(in oklab, var(--card) 84%, var(--background)) 58%, color-mix(in oklab, var(--accent) 8%, var(--background)));
 }
 
 .poster-stage::before {
@@ -436,7 +436,7 @@ body {
   overflow: auto;
   border: 1px solid var(--border);
   background: var(--card);
-  box-shadow: 0 30px 100px color-mix(in oklab, black 62%, transparent);
+  box-shadow: 0 30px 100px color-mix(in oklab, oklch(0 0 0) 62%, transparent);
 }
 
 .certificate-dialog img {

@@ -161,6 +161,7 @@ function Index() {
               type="button"
               onClick={() => setLanguage(language === "en" ? "ar" : "en")}
               aria-label={copy.languageButton}
+              disabled={!preferencesReady}
             >
               {language === "en" ? "AR" : "EN"}
             </button>
@@ -170,6 +171,7 @@ function Index() {
               onClick={() => setLightMode(!lightMode)}
               aria-label={copy.themeButton}
               title={copy.themeButton}
+              disabled={!preferencesReady}
             >
               {lightMode ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             </button>

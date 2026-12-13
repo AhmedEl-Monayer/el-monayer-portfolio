@@ -1,3 +1,16 @@
+import projectMath from "../assets/project-math.asset.json";
+import projectMufek from "../assets/project-mufek.asset.json";
+import projectPendulum from "../assets/project-pendulum.asset.json";
+import projectSynexis from "../assets/project-synexis.asset.json";
+import projectZaker from "../assets/project-zaker.asset.json";
+import certificateAmbassador from "../assets/certificate-ambassador.asset.json";
+import certificateCisco from "../assets/certificate-cisco.asset.json";
+import certificateIsef2025 from "../assets/certificate-isef-2025.asset.json";
+import certificateIsef2026 from "../assets/certificate-isef-2026.asset.json";
+import certificateNasaBootcamp from "../assets/certificate-nasa-bootcamp.asset.json";
+import certificateNasaIndividual from "../assets/certificate-nasa-individual.asset.json";
+import certificateNasaTeam from "../assets/certificate-nasa-team.asset.json";
+
 export type PortfolioLanguage = "en" | "ar";
 export type ProjectCategory = "space" | "research" | "github";
 export type CertificateCategory = "nasa" | "cyber" | "isef" | "leadership";
@@ -306,7 +319,7 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "Built with Team SYNEXIS for the 2026 NASA Space Apps Challenge. An interactive web platform for comparing Lunar South Pole landing sites by evaluating terrain, solar illumination, and Earth visibility with live NASA/JPL Horizons data, NASA/LRO/LOLA topography, and lunar surface imagery.",
       ar: "مشروع مطوّر ضمن فريق SYNEXIS في تحدي NASA Space Apps 2026. منصة ويب تفاعلية لمقارنة مواقع الهبوط في القطب الجنوبي للقمر عبر تقييم التضاريس والإضاءة الشمسية وظهور الأرض باستخدام بيانات NASA/JPL Horizons الحية وبيانات تضاريس NASA/LRO/LOLA وصور سطح القمر.",
     },
-    image: "/__l5e/assets-v1/f93f2a20-2edf-45f5-9e5d-6a3fd46f6a74/project-synexis.jpeg",
+    image: projectSynexis.url,
     imageAlt: { en: "SYNEXIS lunar landing site navigator website", ar: "موقع SYNEXIS لمقارنة مواقع الهبوط على القمر" },
     tags: { en: ["NASA / JPL", "LRO / LOLA", "Web platform"], ar: ["NASA / JPL", "LRO / LOLA", "منصة ويب"] },
     href: "https://www.synexiss.site/",
@@ -357,7 +370,7 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "Menoufia Engineering Academic Workspace — a collaborative platform for course groups, weekly summaries, and student Q&A.",
       ar: "منصة ذاكر الأكاديمية لهندسة المنوفية — مساحة تعاونية لمجموعات المواد والملخصات الأسبوعية وأسئلة الطلاب.",
     },
-    image: "/__l5e/assets-v1/348c09da-1805-439c-a157-c8479a8e225d/project-zaker.jpeg",
+    image: projectZaker.url,
     imageAlt: { en: "ZAKER academic workspace preview", ar: "معاينة منصة ذاكر الأكاديمية" },
     tags: { en: ["JavaScript", "Public repo"], ar: ["JavaScript", "مستودع عام"] },
     href: "https://github.com/AhmedEl-Monayer/ZAKER",
@@ -372,7 +385,7 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "Full-stack Menoufia Engineering academic platform with courses, real-time chat, assignments, and role-based access.",
       ar: "منصة أكاديمية متكاملة لهندسة المنوفية، تضم المواد الدراسية والمحادثات الفورية والتكليفات والصلاحيات.",
     },
-    image: "/__l5e/assets-v1/c2f458e9-e724-43f2-a99e-1f5bb7731e15/project-mufek.jpeg",
+    image: projectMufek.url,
     imageAlt: { en: "MUFEK academic platform preview", ar: "معاينة منصة MUFEK الأكاديمية" },
     tags: { en: ["JavaScript", "Public repo"], ar: ["JavaScript", "مستودع عام"] },
     href: "https://github.com/AhmedEl-Monayer/MUFEK",
@@ -387,7 +400,7 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "A small physics and simulation project exploring the motion of a simple pendulum.",
       ar: "مشروع بسيط لمحاكاة فيزيائية يستكشف حركة البندول البسيط.",
     },
-    image: "/__l5e/assets-v1/e64c8dc4-f166-4400-ace9-64e1682a056e/project-pendulum.jpeg",
+    image: projectPendulum.url,
     imageAlt: { en: "Simple Pendulum simulation preview", ar: "معاينة محاكاة البندول البسيط" },
     tags: { en: ["HTML", "Physics simulation"], ar: ["HTML", "محاكاة فيزيائية"] },
     href: "https://github.com/AhmedEl-Monayer/Simple-Pendulum",
@@ -402,7 +415,7 @@ export const portfolioProjects: PortfolioProject[] = [
       en: "A public web project for mathematics practice and problem solving.",
       ar: "مشروع ويب عام للتدريب على الرياضيات وحل المسائل.",
     },
-    image: "/__l5e/assets-v1/b1f7f405-b718-4014-a9f8-f05516e12ee3/project-math.jpeg",
+    image: projectMath.url,
     imageAlt: { en: "Math practice project preview", ar: "معاينة مشروع التدريب على الرياضيات" },
     tags: { en: ["HTML", "Public repo"], ar: ["HTML", "مستودع عام"] },
     href: "https://github.com/AhmedEl-Monayer/math",
@@ -414,49 +427,49 @@ export const portfolioCertificates: PortfolioCertificate[] = [
   {
     id: "nasa-ind",
     category: "nasa",
-    image: "/__l5e/assets-v1/992a0dd6-0a2b-4f22-a12e-7d1d89fe999b/certificate-nasa-individual.jpeg",
+    image: certificateNasaIndividual.url,
     title: { en: "NASA Space Apps 2026 — Galactic Problem Solver", ar: "شهادة NASA Space Apps 2026 (فردية)" },
     issuer: { en: "NASA Space Apps Challenge · Nov 14–15, 2026", ar: "تحدي ناسا لتطبيقات الفضاء · 14–15 نوفمبر 2026" },
   },
   {
     id: "nasa-team",
     category: "nasa",
-    image: "/__l5e/assets-v1/4987b211-4712-43bb-8a2d-bdd80095a635/certificate-nasa-team.jpeg",
+    image: certificateNasaTeam.url,
     title: { en: "NASA Space Apps 2026 — Team SYNEXIS", ar: "شهادة NASA Space Apps 2026 — فريق SYNEXIS" },
     issuer: { en: "NASA Space Apps Challenge · Team Recognition", ar: "تحدي ناسا لتطبيقات الفضاء · تكريم الفريق" },
   },
   {
     id: "nasa-boot",
     category: "nasa",
-    image: "/__l5e/assets-v1/b7a80fba-6f1a-4316-9245-bb6982e8999c/certificate-nasa-bootcamp.jpeg",
+    image: certificateNasaBootcamp.url,
     title: { en: "NASA Space Apps Pre-Hackathon Bootcamp", ar: "معسكر ما قبل الهاكاثون — ناسا شبين الكوم 2026" },
     issuer: { en: "NASA Space Apps Shebeen El-Kom · 2026", ar: "ناسا سبيس أبس شبين الكوم · 2026" },
   },
   {
     id: "cisco",
     category: "cyber",
-    image: "/__l5e/assets-v1/a4574f98-a043-4dc4-9006-f21d16e766bc/certificate-cisco.jpeg",
+    image: certificateCisco.url,
     title: { en: "Cyber Threat Management", ar: "إدارة التهديدات السيبرانية (Cisco)" },
     issuer: { en: "Cisco Networking Academy · Jan 09, 2026", ar: "أكاديمية سيسكو للشبكات · 9 يناير 2026" },
   },
   {
     id: "isef-26",
     category: "isef",
-    image: "/__l5e/assets-v1/481512df-973f-4f15-80e8-c3834f5783e7/certificate-isef-2026.jpeg",
+    image: certificateIsef2026.url,
     title: { en: "ISEF Preliminary Exhibition (2025/2026)", ar: "المعرض التمهيدي لمسابقة ISEF 2025/2026" },
     issuer: { en: "Technology Development Center · Shibin El-Kom", ar: "مركز التطوير التكنولوجي · شبين الكوم" },
   },
   {
     id: "isef-25",
     category: "isef",
-    image: "/__l5e/assets-v1/ad386019-27fb-470a-95e2-5db58b0ed457/certificate-isef-2025.jpeg",
+    image: certificateIsef2025.url,
     title: { en: "ISEF Preliminary Exhibition (2024–2025)", ar: "المعرض التمهيدي لمسابقة ISEF 2024–2025" },
     issuer: { en: "Technology Development Center · Shibin El-Kom", ar: "مركز التطوير التكنولوجي · شبين الكوم" },
   },
   {
     id: "ambassador",
     category: "leadership",
-    image: "/__l5e/assets-v1/59abcd0f-165c-4cb1-994c-6077a10cbf45/certificate-ambassador.jpeg",
+    image: certificateAmbassador.url,
     title: { en: "Ambassador & Technical Trainer Appreciation", ar: "شهادة شكر وتقدير — سفير ومدرب تقني" },
     issuer: { en: "Exploratory Center for Science and Technology", ar: "المركز الاستكشافي للعلوم والتكنولوجيا" },
   },
