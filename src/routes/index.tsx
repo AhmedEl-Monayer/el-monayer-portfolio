@@ -147,7 +147,7 @@ function Index() {
             <span className="truncate text-sm font-semibold tracking-wide">{copy.brand}</span>
           </a>
 
-          <nav className="hidden items-center gap-4 md:flex xl:gap-5" aria-label="Main navigation">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Main navigation">
             {copy.nav.map((item) => (
               <a className="focus-ring text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-accent" href={item.href} key={item.href}>
                 {item.label}
@@ -176,7 +176,7 @@ function Index() {
               {lightMode ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             </button>
             <button
-              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground md:hidden"
+              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground lg:hidden"
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={copy.menuButton}
@@ -187,7 +187,7 @@ function Index() {
           </div>
         </div>
         {menuOpen && (
-          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 md:hidden" aria-label="Mobile navigation">
+          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 lg:hidden" aria-label="Mobile navigation">
             {copy.nav.map((item) => (
               <a
                 className="focus-ring px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent"
@@ -306,13 +306,12 @@ function Index() {
               <p className="section-kicker mb-2">{copy.experienceIndex}</p>
               <h2 className="section-heading" id="experience-title">{copy.experienceTitle}</h2>
             </div>
-            <span className="hidden font-display text-4xl font-bold text-accent/70 sm:block">02</span>
           </div>
           <div className="grid gap-3 lg:grid-cols-3">
             {copy.experience.map((item, index) => (
               <article className="border border-border bg-background/40 p-4 sm:p-5" key={item.role}>
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <span className="section-kicker">0{index + 1}</span>
+                  
                   <span className="text-[0.65rem] font-medium text-accent">{item.date}</span>
                 </div>
                 <h3 className="text-base font-semibold leading-snug">{item.role}</h3>
