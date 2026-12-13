@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the portfolio's localized content and project/credential records in `src/lib/portfolio-content.ts` so page presentation remains separate from portfolio copy.

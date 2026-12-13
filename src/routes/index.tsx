@@ -1,23 +1,518 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Check,
+  Copy,
+  Github,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Phone,
+  Sun,
+  X,
+} from "lucide-react";
+import portrait from "../assets/portfolio-portrait.asset.json";
+import {
+  certificateFilters,
+  portfolioCertificates,
+  portfolioCopy,
+  portfolioProjects,
+  projectFilters,
+  type CertificateCategory,
+  type PortfolioLanguage,
+  type ProjectCategory,
+} from "../lib/portfolio-content";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Ahmed El-Monayer — Portfolio" },
+      {
+        name: "description",
+        content: "Engineering student, scientific researcher, and innovator at Menoufia University.",
+      },
+      { property: "og:title", content: "Ahmed El-Monayer — Portfolio" },
+      {
+        property: "og:description",
+        content: "Engineering, scientific research, space technology, and selected projects by Ahmed El-Monayer.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [language, setLanguage] = useState<PortfolioLanguage>("en");
+  const [lightMode, setLightMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState<ProjectCategory | "all">("all");
+  const [certificateFilter, setCertificateFilter] = useState<CertificateCategory | "all">("all");
+  const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [preferencesReady, setPreferencesReady] = useState(false);
+  const copy = portfolioCopy[language];
+
+  const visibleProjects = useMemo(
+    () => portfolioProjects.filter((project) => projectFilter === "all" || project.category === projectFilter),
+    [projectFilter],
+  );
+  const visibleCertificates = useMemo(
+    () =>
+      portfolioCertificates.filter(
+        (certificate) => certificateFilter === "all" || certificate.category === certificateFilter,
+      ),
+    [certificateFilter],
+  );
+  const activeCertificate = selectedCertificate
+    ? portfolioCertificates.find((certificate) => certificate.id === selectedCertificate) ?? null
+    : null;
+
+  useEffect(() => {
+    try {
+      const savedLanguage = window.localStorage.getItem("portfolio_lang");
+      const savedTheme = window.localStorage.getItem("portfolio_theme");
+      if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
+      if (savedTheme === "light" || savedTheme === "dark") setLightMode(savedTheme === "light");
+    } catch {
+      // Preferences stay in memory if browser storage is unavailable.
+    }
+    setPreferencesReady(true);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    if (!preferencesReady) return;
+    try {
+      window.localStorage.setItem("portfolio_lang", language);
+      window.localStorage.setItem("portfolio_theme", lightMode ? "light" : "dark");
+    } catch {
+      // The selected preference still applies for this visit.
+    }
+  }, [language, lightMode, preferencesReady]);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  useEffect(() => {
+    if (!activeCertificate) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedCertificate(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [activeCertificate]);
+
+  const copyEmail = async () => {
+    const email = "ahmedelmonayer5@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = email;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const didCopy = document.execCommand("copy");
+      textarea.remove();
+      if (didCopy) setCopied(true);
+    }
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className={`portfolio-page${lightMode ? " light-mode" : ""}`}>
+      <header className="portfolio-header">
+        <div className="portfolio-shell flex min-h-16 items-center justify-between gap-4 py-2">
+          <a className="focus-ring flex min-w-0 items-center gap-3" href="#top" aria-label={copy.brand}>
+            <span className="grid size-9 shrink-0 place-items-center border border-accent/50 font-display text-sm font-bold text-accent">
+              AE
+            </span>
+            <span className="truncate text-sm font-semibold tracking-wide">{copy.brand}</span>
+          </a>
+
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
+            {copy.nav.map((item) => (
+              <a className="focus-ring text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-accent" href={item.href} key={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              className="focus-ring rounded-sm border border-border px-2.5 py-2 text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground transition hover:border-accent hover:text-accent"
+              type="button"
+              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+              aria-label={copy.languageButton}
+            >
+              {language === "en" ? "AR" : "EN"}
+            </button>
+            <button
+              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground transition hover:border-accent hover:text-accent"
+              type="button"
+              onClick={() => setLightMode(!lightMode)}
+              aria-label={copy.themeButton}
+              title={copy.themeButton}
+            >
+              {lightMode ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+            </button>
+            <button
+              className="focus-ring grid size-9 place-items-center rounded-sm border border-border text-muted-foreground lg:hidden"
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={copy.menuButton}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <nav className="portfolio-shell grid gap-1 border-t border-border py-3 lg:hidden" aria-label="Mobile navigation">
+            {copy.nav.map((item) => (
+              <a
+                className="focus-ring px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent"
+                href={item.href}
+                key={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <main className="portfolio-shell pb-14 pt-7 sm:pt-10">
+        <section className="poster-stage editorial-panel" id="top" aria-labelledby="poster-title">
+          <div className="relative z-10 grid min-h-[350px] items-center gap-6 p-6 sm:min-h-[420px] sm:grid-cols-[1fr_auto] sm:p-10 lg:p-14">
+            <div className="flex items-center gap-5 sm:gap-8">
+              <div className="portrait-disc shrink-0">
+                <img
+                  src={portrait.url}
+                  alt="Ahmed El-Monayer"
+                  width={500}
+                  height={500}
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="section-kicker mb-3">{copy.heroLabel}</p>
+                <h1 className="poster-title" id="poster-title">{copy.portfolioLabel}</h1>
+                <p className="mt-4 max-w-xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  {copy.heroRole}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-end justify-between gap-4 border-t border-border pt-5 sm:block sm:border-0 sm:pt-0 sm:text-end">
+              <div className="font-display text-5xl font-semibold leading-none text-foreground sm:text-7xl">{copy.heroYear}</div>
+              <a className="focus-ring inline-flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.17em] text-accent sm:mt-8" href="#about">
+                {copy.heroSecondary}
+                <ArrowDown size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-4 sm:px-10 lg:px-14">
+            <p className="text-[0.63rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{copy.heroName}</p>
+            <a className="focus-ring inline-flex items-center gap-2 text-xs font-semibold text-foreground transition hover:text-accent" href="#projects">
+              {copy.heroCta}
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        <section className="mt-6 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]" id="about" aria-labelledby="about-title">
+          <div className="editorial-panel relative min-h-[430px] overflow-hidden">
+            <div className="profile-photo absolute inset-0">
+              <img
+                className="size-full object-cover object-[center_30%]"
+                src={portrait.url}
+                alt="Ahmed El-Monayer outdoors in Menoufia"
+                width={500}
+                height={500}
+                loading="lazy"
+              />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-7">
+              <div>
+                <p className="section-kicker mb-2">{copy.aboutIndex}</p>
+                <p className="font-display text-3xl font-bold uppercase leading-none text-foreground">Ahmed<br />El-Monayer</p>
+              </div>
+              <div className="flex items-center gap-1.5 border border-border bg-background/80 px-2.5 py-2 text-[0.6rem] font-semibold uppercase tracking-wider backdrop-blur-sm">
+                <MapPin size={12} className="text-accent" aria-hidden="true" />
+                {copy.portraitCaption}
+              </div>
+            </div>
+          </div>
+
+          <div className="editorial-panel flex flex-col p-5 sm:p-8 lg:p-9">
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <p className="section-kicker mb-2">{copy.aboutIndex}</p>
+                <h2 className="section-heading" id="about-title">{copy.aboutTitle}</h2>
+              </div>
+              <span className="font-display text-4xl font-bold text-accent/70">01</span>
+            </div>
+            <h3 className="mb-3 text-lg font-semibold">{copy.heroName}</h3>
+            <p className="text-sm leading-7 text-muted-foreground">{copy.aboutText1}</p>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">{copy.aboutText2}</p>
+
+            <div className="thin-rule my-6" />
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {copy.stats.map((stat) => (
+                <div className="border-s border-border ps-3" key={stat.label}>
+                  <p className="font-display text-lg font-bold leading-tight text-foreground">{stat.value}</p>
+                  <p className="mt-1 text-[0.62rem] leading-4 text-muted-foreground">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-border pt-5" id="education">
+              <div className="mb-2 flex items-center gap-2 text-accent">
+                <GraduationCap size={16} aria-hidden="true" />
+                <span className="section-kicker">{copy.educationTitle}</span>
+              </div>
+              <p className="text-sm font-semibold">{copy.educationSchool}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{copy.educationTrack}</p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.68rem] text-muted-foreground">
+                <span>{copy.educationLocation}</span>
+                <span>{copy.educationYear}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="editorial-panel mt-6 p-5 sm:p-8" id="experience" aria-labelledby="experience-title">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="section-kicker mb-2">{copy.experienceIndex}</p>
+              <h2 className="section-heading" id="experience-title">{copy.experienceTitle}</h2>
+            </div>
+            <span className="hidden font-display text-4xl font-bold text-accent/70 sm:block">02</span>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-3">
+            {copy.experience.map((item, index) => (
+              <article className="border border-border bg-background/40 p-4 sm:p-5" key={item.role}>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="section-kicker">0{index + 1}</span>
+                  <span className="text-[0.65rem] font-medium text-accent">{item.date}</span>
+                </div>
+                <h3 className="text-base font-semibold leading-snug">{item.role}</h3>
+                <p className="mt-1 text-xs font-medium text-muted-foreground">{item.organization}</p>
+                <p className="mt-4 text-xs leading-6 text-muted-foreground">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="editorial-panel mt-6 p-5 sm:p-8 lg:p-9" id="projects" aria-labelledby="projects-title">
+          <div className="mb-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <p className="section-kicker mb-2">{copy.projectIndex}</p>
+              <h2 className="section-heading" id="projects-title">{copy.projectTitle}</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{copy.projectIntro}</p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={copy.projectTitle}>
+              {projectFilters.map((filter) => (
+                <button
+                  className={`focus-ring rounded-sm border px-3 py-2 text-[0.64rem] font-semibold uppercase tracking-wider transition ${projectFilter === filter ? "border-accent bg-accent text-accent-foreground" : "border-border text-muted-foreground hover:border-accent hover:text-accent"}`}
+                  key={filter}
+                  type="button"
+                  aria-pressed={projectFilter === filter}
+                  onClick={() => setProjectFilter(filter)}
+                >
+                  {copy.projectFilters[filter]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {visibleProjects.map((project, index) => (
+              <article className={`project-card editorial-panel overflow-hidden ${index === 0 && projectFilter === "all" ? "md:col-span-2" : ""}`} key={project.id}>
+                {project.image ? (
+                  <div className="project-image">
+                    <img src={project.image} alt={project.imageAlt[language]} width={800} height={385} loading="lazy" />
+                  </div>
+                ) : (
+                  <div className="dossier-art" aria-hidden="true">
+                    <span>{project.label[language]}</span>
+                  </div>
+                )}
+                <div className="p-4 sm:p-5">
+                  <p className="section-kicker mb-2">{project.label[language]}</p>
+                  <h3 className="font-display text-2xl font-bold leading-none">{project.title[language]}</h3>
+                  <p className="mt-3 text-xs leading-6 text-muted-foreground">{project.description[language]}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags[language].map((tag) => (
+                      <span className="border border-border px-2 py-1 text-[0.58rem] font-medium uppercase tracking-wide text-muted-foreground" key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                  {project.href && project.action && (
+                    <a
+                      className="focus-ring mt-5 inline-flex items-center gap-2 border-t border-border pt-3 text-xs font-semibold text-foreground transition hover:text-accent"
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {project.action[language]}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="editorial-panel mt-6 p-5 sm:p-8 lg:p-9" id="certificates" aria-labelledby="certificates-title">
+          <div className="mb-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <p className="section-kicker mb-2">{copy.certificateIndex}</p>
+              <h2 className="section-heading" id="certificates-title">{copy.certificateTitle}</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{copy.certificateIntro}</p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={copy.certificateTitle}>
+              {certificateFilters.map((filter) => (
+                <button
+                  className={`focus-ring rounded-sm border px-3 py-2 text-[0.64rem] font-semibold uppercase tracking-wider transition ${certificateFilter === filter ? "border-accent bg-accent text-accent-foreground" : "border-border text-muted-foreground hover:border-accent hover:text-accent"}`}
+                  key={filter}
+                  type="button"
+                  aria-pressed={certificateFilter === filter}
+                  onClick={() => setCertificateFilter(filter)}
+                >
+                  {copy.certificateFilters[filter]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleCertificates.map((certificate) => (
+              <button
+                className="certificate-card editorial-panel focus-ring group overflow-hidden text-start transition hover:border-accent"
+                key={certificate.id}
+                type="button"
+                onClick={() => setSelectedCertificate(certificate.id)}
+                aria-label={`${copy.viewCertificate}: ${certificate.title[language]}`}
+              >
+                <div className="certificate-image overflow-hidden">
+                  <img src={certificate.image} alt="" width={900} height={650} loading="lazy" />
+                </div>
+                <div className="p-3.5">
+                  <p className="mb-1 flex items-center gap-1.5 text-[0.58rem] font-semibold uppercase tracking-wider text-accent">
+                    <Award size={12} aria-hidden="true" /> {copy.viewCertificate}
+                  </p>
+                  <h3 className="text-xs font-semibold leading-5">{certificate.title[language]}</h3>
+                  <p className="mt-1 text-[0.62rem] leading-5 text-muted-foreground">{certificate.issuer[language]}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="editorial-panel mt-6 p-5 sm:p-8 lg:p-9" id="skills" aria-labelledby="skills-title">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="section-kicker mb-2">{copy.skillsIndex}</p>
+              <h2 className="section-heading" id="skills-title">{copy.skillsTitle}</h2>
+            </div>
+            <span className="hidden font-display text-4xl font-bold text-accent/70 sm:block">05</span>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {copy.skillsGroups.map((group) => (
+              <div className="border border-border bg-background/40 p-4 sm:p-5" key={group.title}>
+                <h3 className="mb-4 font-display text-lg font-bold uppercase tracking-wide">{group.title}</h3>
+                <ul className="space-y-2.5">
+                  {group.items.map((skill) => (
+                    <li className="flex items-center justify-between gap-3 border-b border-border/70 pb-2 text-xs" key={skill.name}>
+                      <span>{skill.name}</span>
+                      {skill.note && <span className="shrink-0 text-[0.58rem] uppercase tracking-wide text-muted-foreground">{skill.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="poster-stage editorial-panel mt-6 grid gap-6 p-5 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end lg:p-10" id="contact" aria-labelledby="contact-title">
+          <div className="relative z-10">
+            <p className="section-kicker mb-2">{copy.contactIndex}</p>
+            <h2 className="section-heading" id="contact-title">{copy.contactTitle}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">{copy.contactSummary}</p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a className="focus-ring inline-flex items-center gap-2 bg-primary px-4 py-3 text-xs font-bold text-primary-foreground transition hover:opacity-90" href="mailto:ahmedelmonayer5@gmail.com">
+                <Mail size={15} aria-hidden="true" /> {copy.contactEmail}
+              </a>
+              <button className="focus-ring inline-flex items-center gap-2 border border-border px-4 py-3 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent" type="button" onClick={copyEmail}>
+                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copied ? copy.copied : copy.copyEmail}
+              </button>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4 text-xs text-muted-foreground">
+              <a className="focus-ring inline-flex items-center gap-2 hover:text-accent" href="tel:+201032883757"><Phone size={13} aria-hidden="true" /> +20 103 288 3757</a>
+              <a className="focus-ring inline-flex items-center gap-2 hover:text-accent" href="https://www.linkedin.com/in/ahmed-el-monayer-73928837a/" target="_blank" rel="noreferrer"><ArrowUpRight size={13} aria-hidden="true" /> LinkedIn</a>
+              <a className="focus-ring inline-flex items-center gap-2 hover:text-accent" href="https://github.com/AhmedEl-Monayer" target="_blank" rel="noreferrer"><Github size={13} aria-hidden="true" /> GitHub</a>
+              <a className="focus-ring inline-flex items-center gap-2 hover:text-accent" href="https://www.facebook.com/share/1ARGNb6Zjo/" target="_blank" rel="noreferrer"><ArrowUpRight size={13} aria-hidden="true" /> Facebook</a>
+            </div>
+          </div>
+          <div className="relative z-10 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-8 lg:pt-0 lg:text-end">
+            <p className="section-kicker mb-2">{copy.socialTitle}</p>
+            <p className="font-display text-5xl font-black uppercase leading-[0.82] text-foreground sm:text-7xl">{copy.thankYou}</p>
+            <p className="mt-3 font-display text-4xl font-semibold leading-none text-accent">2026</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="portfolio-shell flex flex-col justify-between gap-3 border-t border-border py-5 text-[0.62rem] text-muted-foreground sm:flex-row sm:items-center">
+        <span>{copy.footer}</span>
+        <a className="focus-ring inline-flex items-center gap-1.5 uppercase tracking-wider transition hover:text-accent" href="#top">
+          {copy.portfolioLabel} <ArrowDown className="rotate-180" size={12} aria-hidden="true" />
+        </a>
+      </footer>
+
+      {activeCertificate && (
+        <div
+          className="certificate-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedCertificate(null);
+          }}
+        >
+          <div className="certificate-dialog" role="dialog" aria-modal="true" aria-labelledby="certificate-dialog-title">
+            <div className="flex items-start justify-between gap-4 p-4 sm:p-5">
+              <div>
+                <p className="section-kicker mb-1">{copy.certificateIndex}</p>
+                <h2 className="text-sm font-semibold" id="certificate-dialog-title">{activeCertificate.title[language]}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">{activeCertificate.issuer[language]}</p>
+              </div>
+              <button className="focus-ring grid size-9 shrink-0 place-items-center border border-border text-muted-foreground hover:text-accent" type="button" onClick={() => setSelectedCertificate(null)} aria-label={copy.closeDialog}>
+                <X size={17} aria-hidden="true" />
+              </button>
+            </div>
+            <img src={activeCertificate.image} alt={activeCertificate.title[language]} width={900} height={650} />
+          </div>
+        </div>
+      )}
+
+      <span className="sr-only" aria-live="polite">{copied ? copy.copied : ""}</span>
     </div>
   );
 }
