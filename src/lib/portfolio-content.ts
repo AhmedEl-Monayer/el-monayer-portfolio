@@ -71,7 +71,7 @@ export const portfolioCopy = {
     heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "Scientific writing"],
     collageTitle: "A few things I’ve worked on",
     collageItems: ["SYNEXIS lunar mission", "NASA Space Apps recognition", "ZAKER student workspace", "Engineering simulation"],
-    aboutIndex: "01 / Profile",
+    aboutIndex: "Profile",
     aboutTitle: "About me",
     aboutText1:
       "I am an engineering student specializing in the Electrical & Computer Engineering track at Menoufia University, combining academic curiosity with hands-on experience in scientific inquiry, space-tech hackathons, and cybersecurity.",
@@ -80,18 +80,18 @@ export const portfolioCopy = {
     portraitCaption: "Menoufia · Egypt",
     stats: [
       { value: "2031", label: "Expected engineering graduation" },
-      { value: "NASA / 2026", label: "Space Apps · Team SYNEXIS" },
-      { value: "02×", label: "ISEF research cycles" },
-      { value: "SCIENCE", label: "Ambassador & technical trainer" },
+      { value: "NASA", label: "Space Apps 2026 · Team SYNEXIS" },
+      { value: "2", label: "ISEF research projects" },
+      { value: "2024", label: "Ambassador & technical trainer since" },
     ],
     educationTitle: "Education",
     educationSchool: "Faculty of Engineering, Menoufia University",
     educationTrack: "Preparatory Year — Electrical & Computer Engineering",
     educationLocation: "Shibin El-Kom, Egypt",
     educationYear: "Class of 2031",
-    experienceIndex: "02 / Experience",
+    experienceIndex: "Experience",
     experienceTitle: "Leadership & experience",
-    projectIndex: "03 / Selected work",
+    projectIndex: "Selected work",
     projectTitle: "Projects & competitions",
     projectIntro: "A selection of research, space technology, and engineering work.",
     projectFilters: {
@@ -101,7 +101,7 @@ export const portfolioCopy = {
       github: "GitHub & web",
     },
     projectLink: "Open project",
-    certificateIndex: "04 / Recognition",
+    certificateIndex: "Recognition",
     certificateTitle: "Certificates & achievements",
     certificateIntro: "Selected acknowledgements from research, technology, and outreach.",
     certificateFilters: {
@@ -113,7 +113,7 @@ export const portfolioCopy = {
     },
     viewCertificate: "View credential",
     closeDialog: "Close certificate preview",
-    skillsIndex: "05 / Capabilities",
+    skillsIndex: "Capabilities",
     skillsTitle: "Skills & interests",
     skillsGroups: [
       {
@@ -147,7 +147,7 @@ export const portfolioCopy = {
         ],
       },
     ],
-    contactIndex: "06 / Contact",
+    contactIndex: "Contact",
     contactTitle: "Let’s connect",
     contactSummary:
       "Open to innovation programs, scientific research collaborations, technical training, and engineering opportunities.",
@@ -214,7 +214,7 @@ export const portfolioCopy = {
     heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "الكتابة العلمية"],
     collageTitle: "مختارات من أعمالي",
     collageItems: ["مهمة SYNEXIS القمرية", "تكريم NASA Space Apps", "منصة ذاكر الطلابية", "محاكاة هندسية"],
-    aboutIndex: "01 / الملف الشخصي",
+    aboutIndex: "الملف الشخصي",
     aboutTitle: "نبذة عني",
     aboutText1:
       "طالب بكلية الهندسة جامعة المنوفية (تخصص كهرباء وحاسب)، أجمع بين الدراسة الهندسية والخبرة العملية في البحث العلمي، وهاكاثونات تكنولوجيا الفضاء، ومجال الأمن السيبراني.",
@@ -223,18 +223,18 @@ export const portfolioCopy = {
     portraitCaption: "المنوفية · مصر",
     stats: [
       { value: "2031", label: "سنة التخرج المتوقعة" },
-      { value: "NASA / 2026", label: "تحدي الفضاء · فريق SYNEXIS" },
-      { value: "02×", label: "دورات بحثية في ISEF" },
-      { value: "SCIENCE", label: "سفير ومدرب تقني" },
+      { value: "NASA", label: "تحدي الفضاء 2026 · فريق SYNEXIS" },
+      { value: "2", label: "مشروعان بحثيان في ISEF" },
+      { value: "2024", label: "سفير ومدرب تقني منذ" },
     ],
     educationTitle: "التعليم",
     educationSchool: "كلية الهندسة، جامعة المنوفية",
     educationTrack: "الفرقة الإعدادية — قسم كهرباء وحاسب",
     educationLocation: "شبين الكوم، مصر",
     educationYear: "دفعة 2031",
-    experienceIndex: "02 / الخبرات",
+    experienceIndex: "الخبرات",
     experienceTitle: "القيادة والخبرات",
-    projectIndex: "03 / أعمال مختارة",
+    projectIndex: "أعمال مختارة",
     projectTitle: "المشاريع والمسابقات",
     projectIntro: "مجموعة من الأبحاث ومشاريع تكنولوجيا الفضاء والهندسة.",
     projectFilters: {
@@ -244,7 +244,7 @@ export const portfolioCopy = {
       github: "مشاريع GitHub",
     },
     projectLink: "عرض المشروع",
-    certificateIndex: "04 / التكريم",
+    certificateIndex: "التكريم",
     certificateTitle: "الشهادات والإنجازات",
     certificateIntro: "مختارات من شهادات البحث العلمي والتقنية والمشاركة المجتمعية.",
     certificateFilters: {
@@ -256,7 +256,7 @@ export const portfolioCopy = {
     },
     viewCertificate: "عرض الشهادة",
     closeDialog: "إغلاق معاينة الشهادة",
-    skillsIndex: "05 / المهارات",
+    skillsIndex: "المهارات",
     skillsTitle: "المهارات والاهتمامات",
     skillsGroups: [
       {
@@ -290,7 +290,7 @@ export const portfolioCopy = {
         ],
       },
     ],
-    contactIndex: "06 / التواصل",
+    contactIndex: "التواصل",
     contactTitle: "يسعدني التواصل",
     contactSummary:
       "منفتح على برامج الابتكار، والأبحاث العلمية المشتركة، والتدريب التقني، والفرص الهندسية.",

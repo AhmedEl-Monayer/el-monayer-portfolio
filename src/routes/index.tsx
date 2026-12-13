@@ -206,7 +206,6 @@ function Index() {
         <section className="hero-sheet" id="top" aria-labelledby="poster-title">
           <div className="hero-grid">
             <div className="portrait-stage">
-              <span className="portrait-stamp">{copy.heroEdition}</span>
               <img src={portraitCutout.url} alt="Ahmed El-Monayer, engineering student and scientific researcher" width={1024} height={1024} fetchPriority="high" />
               <span className="portrait-credit">{copy.portraitCaption}</span>
             </div>
@@ -257,19 +256,17 @@ function Index() {
             <div className="hero-collage" aria-label={copy.collageTitle}>
               <div className="collage-heading">
                 <span className="section-kicker">{copy.collageTitle}</span>
-                <span className="collage-year">{copy.heroYear}</span>
               </div>
               <div className="collage-prints">
                 {portfolioHighlights.map((item, index) => (
                   <a className="collage-print" href="#projects" key={item.image}>
                     <span className="collage-photo"><img src={item.image} alt="" width={800} height={500} loading="lazy" /></span>
-                    <span className="collage-caption"><span>0{index + 1}</span>{item.title[language]}</span>
+                    <span className="collage-caption">{item.title[language]}</span>
                   </a>
                 ))}
               </div>
             </div>
           </div>
-          <span className="hero-watermark" aria-hidden="true">AE</span>
         </section>
 
         <section className="about-sheet paper-sheet" id="about" aria-labelledby="about-title">
