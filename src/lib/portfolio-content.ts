@@ -70,7 +70,12 @@ export const portfolioCopy = {
     heroFocusItems: ["Space technology", "Scientific research", "Cybersecurity"],
     heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "Scientific writing"],
     collageTitle: "A few things I’ve worked on",
-    collageItems: ["SYNEXIS lunar mission", "NASA Space Apps recognition", "ZAKER student workspace", "Engineering simulation"],
+    collageItems: [
+      "SYNEXIS lunar mission",
+      "NASA Space Apps recognition",
+      "ZAKER student workspace",
+      "Engineering simulation",
+    ],
     aboutIndex: "Profile",
     aboutTitle: "About me",
     aboutText1:
@@ -213,7 +218,12 @@ export const portfolioCopy = {
     heroFocusItems: ["تكنولوجيا الفضاء", "البحث العلمي", "الأمن السيبراني"],
     heroToolsItems: ["JavaScript", "TypeScript", "Cisco", "الكتابة العلمية"],
     collageTitle: "مختارات من أعمالي",
-    collageItems: ["مهمة SYNEXIS القمرية", "تكريم NASA Space Apps", "منصة ذاكر الطلابية", "محاكاة هندسية"],
+    collageItems: [
+      "مهمة SYNEXIS القمرية",
+      "تكريم NASA Space Apps",
+      "منصة ذاكر الطلابية",
+      "محاكاة هندسية",
+    ],
     aboutIndex: "الملف الشخصي",
     aboutTitle: "نبذة عني",
     aboutText1:
@@ -340,8 +350,14 @@ export const portfolioProjects: PortfolioProject[] = [
       ar: "مشروع مطوّر ضمن فريق SYNEXIS في تحدي NASA Space Apps 2026. منصة ويب تفاعلية لمقارنة مواقع الهبوط في القطب الجنوبي للقمر عبر تقييم التضاريس والإضاءة الشمسية وظهور الأرض باستخدام بيانات NASA/JPL Horizons الحية وبيانات تضاريس NASA/LRO/LOLA وصور سطح القمر.",
     },
     image: projectSynexis.url,
-    imageAlt: { en: "SYNEXIS lunar landing site navigator website", ar: "موقع SYNEXIS لمقارنة مواقع الهبوط على القمر" },
-    tags: { en: ["NASA / JPL", "LRO / LOLA", "Web platform"], ar: ["NASA / JPL", "LRO / LOLA", "منصة ويب"] },
+    imageAlt: {
+      en: "SYNEXIS lunar landing site navigator website",
+      ar: "موقع SYNEXIS لمقارنة مواقع الهبوط على القمر",
+    },
+    tags: {
+      en: ["NASA / JPL", "LRO / LOLA", "Web platform"],
+      ar: ["NASA / JPL", "LRO / LOLA", "منصة ويب"],
+    },
     href: "https://www.synexiss.site/",
     action: { en: "Visit SYNEXIS website", ar: "زيارة موقع SYNEXIS" },
   },
@@ -448,21 +464,36 @@ export const portfolioCertificates: PortfolioCertificate[] = [
     id: "nasa-ind",
     category: "nasa",
     image: certificateNasaIndividual.url,
-    title: { en: "NASA Space Apps 2026 — Galactic Problem Solver", ar: "شهادة NASA Space Apps 2026 (فردية)" },
-    issuer: { en: "NASA Space Apps Challenge · Nov 14–15, 2026", ar: "تحدي ناسا لتطبيقات الفضاء · 14–15 نوفمبر 2026" },
+    title: {
+      en: "NASA Space Apps 2026 — Galactic Problem Solver",
+      ar: "شهادة NASA Space Apps 2026 (فردية)",
+    },
+    issuer: {
+      en: "NASA Space Apps Challenge · Nov 14–15, 2026",
+      ar: "تحدي ناسا لتطبيقات الفضاء · 14–15 نوفمبر 2026",
+    },
   },
   {
     id: "nasa-team",
     category: "nasa",
     image: certificateNasaTeam.url,
-    title: { en: "NASA Space Apps 2026 — Team SYNEXIS", ar: "شهادة NASA Space Apps 2026 — فريق SYNEXIS" },
-    issuer: { en: "NASA Space Apps Challenge · Team Recognition", ar: "تحدي ناسا لتطبيقات الفضاء · تكريم الفريق" },
+    title: {
+      en: "NASA Space Apps 2026 — Team SYNEXIS",
+      ar: "شهادة NASA Space Apps 2026 — فريق SYNEXIS",
+    },
+    issuer: {
+      en: "NASA Space Apps Challenge · Team Recognition",
+      ar: "تحدي ناسا لتطبيقات الفضاء · تكريم الفريق",
+    },
   },
   {
     id: "nasa-boot",
     category: "nasa",
     image: certificateNasaBootcamp.url,
-    title: { en: "NASA Space Apps Pre-Hackathon Bootcamp", ar: "معسكر ما قبل الهاكاثون — ناسا شبين الكوم 2026" },
+    title: {
+      en: "NASA Space Apps Pre-Hackathon Bootcamp",
+      ar: "معسكر ما قبل الهاكاثون — ناسا شبين الكوم 2026",
+    },
     issuer: { en: "NASA Space Apps Shebeen El-Kom · 2026", ar: "ناسا سبيس أبس شبين الكوم · 2026" },
   },
   {
@@ -470,37 +501,72 @@ export const portfolioCertificates: PortfolioCertificate[] = [
     category: "cyber",
     image: certificateCisco.url,
     title: { en: "Cyber Threat Management", ar: "إدارة التهديدات السيبرانية (Cisco)" },
-    issuer: { en: "Cisco Networking Academy · Jan 09, 2026", ar: "أكاديمية سيسكو للشبكات · 9 يناير 2026" },
+    issuer: {
+      en: "Cisco Networking Academy · Jan 09, 2026",
+      ar: "أكاديمية سيسكو للشبكات · 9 يناير 2026",
+    },
   },
   {
     id: "isef-26",
     category: "isef",
     image: certificateIsef2026.url,
-    title: { en: "ISEF Preliminary Exhibition (2025/2026)", ar: "المعرض التمهيدي لمسابقة ISEF 2025/2026" },
-    issuer: { en: "Technology Development Center · Shibin El-Kom", ar: "مركز التطوير التكنولوجي · شبين الكوم" },
+    title: {
+      en: "ISEF Preliminary Exhibition (2025/2026)",
+      ar: "المعرض التمهيدي لمسابقة ISEF 2025/2026",
+    },
+    issuer: {
+      en: "Technology Development Center · Shibin El-Kom",
+      ar: "مركز التطوير التكنولوجي · شبين الكوم",
+    },
   },
   {
     id: "isef-25",
     category: "isef",
     image: certificateIsef2025.url,
-    title: { en: "ISEF Preliminary Exhibition (2024–2025)", ar: "المعرض التمهيدي لمسابقة ISEF 2024–2025" },
-    issuer: { en: "Technology Development Center · Shibin El-Kom", ar: "مركز التطوير التكنولوجي · شبين الكوم" },
+    title: {
+      en: "ISEF Preliminary Exhibition (2024–2025)",
+      ar: "المعرض التمهيدي لمسابقة ISEF 2024–2025",
+    },
+    issuer: {
+      en: "Technology Development Center · Shibin El-Kom",
+      ar: "مركز التطوير التكنولوجي · شبين الكوم",
+    },
   },
   {
     id: "ambassador",
     category: "leadership",
     image: certificateAmbassador.url,
-    title: { en: "Ambassador & Technical Trainer Appreciation", ar: "شهادة شكر وتقدير — سفير ومدرب تقني" },
-    issuer: { en: "Exploratory Center for Science and Technology", ar: "المركز الاستكشافي للعلوم والتكنولوجيا" },
+    title: {
+      en: "Ambassador & Technical Trainer Appreciation",
+      ar: "شهادة شكر وتقدير — سفير ومدرب تقني",
+    },
+    issuer: {
+      en: "Exploratory Center for Science and Technology",
+      ar: "المركز الاستكشافي للعلوم والتكنولوجيا",
+    },
   },
 ];
 
 export const portfolioHighlights = [
   { image: projectSynexis.url, title: { en: "SYNEXIS lunar mission", ar: "مهمة SYNEXIS القمرية" } },
-  { image: certificateNasaTeam.url, title: { en: "NASA Space Apps recognition", ar: "تكريم NASA Space Apps" } },
+  {
+    image: certificateNasaTeam.url,
+    title: { en: "NASA Space Apps recognition", ar: "تكريم NASA Space Apps" },
+  },
   { image: projectZaker.url, title: { en: "ZAKER student workspace", ar: "منصة ذاكر الطلابية" } },
   { image: projectPendulum.url, title: { en: "Engineering simulation", ar: "محاكاة هندسية" } },
 ];
 
-export const projectFilters: Array<ProjectCategory | "all"> = ["all", "space", "research", "github"];
-export const certificateFilters: Array<CertificateCategory | "all"> = ["all", "nasa", "cyber", "isef", "leadership"];
+export const projectFilters: Array<ProjectCategory | "all"> = [
+  "all",
+  "space",
+  "research",
+  "github",
+];
+export const certificateFilters: Array<CertificateCategory | "all"> = [
+  "all",
+  "nasa",
+  "cyber",
+  "isef",
+  "leadership",
+];
